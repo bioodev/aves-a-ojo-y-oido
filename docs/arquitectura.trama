@@ -1,0 +1,48 @@
+trama 1
+id: aves
+tipo: arquitectura
+titulo: Aves: a ojo y oído
+subtitulo: Aprender 23 aves por su foto, sus rasgos y su canto
+fuente: datos/snapshot.py y app/
+icono: book-open-variant
+autor: bioodev
+fecha: dic 2026
+
+insignia: PWA sin build | monitor
+insignia: licencia MIT | license
+
+zona fuentes : FUENTES
+  icono: database
+  color: 1
+zona preparar : PREPARAR (una vez)
+  icono: console
+  color: 2
+zona jugar : EN EL NAVEGADOR
+  icono: monitor
+  color: 3
+
+nodo museo [fuentes] Museo Bioacústico
+  detalle: fichas, fotos y cantos
+  icono: database
+nodo inat [fuentes] iNaturalist
+  detalle: 4 fotos Creative Commons
+  icono: database
+nodo script [preparar] snapshot.py
+  detalle: descarga y comprime
+  icono: console
+nodo app [jugar] App instalable
+  detalle: 3 juegos y libreta
+  icono: monitor
+nodo duelo [jugar] Duelo a oído
+  detalle: WebRTC entre navegadores
+  icono: account-group
+
+museo -> script
+inat -> script
+script -> app
+script -> duelo
+
+cifra: 23 | aves | book-open-variant
+cifra: 4 | por duelo | account-group
+limite: El repositorio no incluye datos del museo | alert-circle-outline
+limite: El duelo necesita internet | alert-circle-outline

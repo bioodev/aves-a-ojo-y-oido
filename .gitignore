@@ -1,0 +1,7 @@
+__pycache__/
+# datos y medios del Museo Bioacustico: se descargan, no se publican
+app/aves.json
+app/assets/audio/
+app/assets/img/
+app/assets/spectro/
+datos/*.json
