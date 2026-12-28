@@ -4,6 +4,8 @@
 
 > Aplicación web para aprender 23 aves de Chile por su foto, sus rasgos y su canto, sola o en un duelo de hasta 4 personas.
 
+**[Probar en línea](https://aves-a-ojo-y-oido.netlify.app)**
+
 ![Pantalla de inicio: tres juegos, el ave del día, la libreta y el duelo a oído](docs/img/inicio.png)
 
 *En la captura, fotos del [Museo Bioacústico](https://museobioacustico.org/) con licencia Creative Commons.*
