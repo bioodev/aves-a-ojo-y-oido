@@ -55,6 +55,21 @@ El modo sin conexión funciona en `127.0.0.1` o con HTTPS.
 
 En `audit/` hay sondas de navegador (flujo, PWA y contraste). Requieren Playwright.
 
+## 🗂️ Estructura
+
+```
+app/            la aplicación (sitio estático)
+  index.html    carga los estilos y scripts en orden
+  sw.js         caché para jugar sin conexión
+  js/           datos, audio, rondas, vistas y duelo
+  css/          estilos por pantalla
+  vendor/       librerías de terceros
+  assets/       tipografías y, tras la descarga, fotos y cantos
+datos/          snapshot.py, el script de descarga
+audit/          pruebas de navegador
+docs/           diagrama y captura
+```
+
 ## ⚠️ Limitaciones
 
 - El script lee la API pública que usa el sitio del museo: si el sitio cambia, puede dejar de funcionar.
@@ -65,7 +80,7 @@ En `audit/` hay sondas de navegador (flujo, PWA y contraste). Requieren Playwrig
 
 - **[Museo Bioacústico](https://museobioacustico.org/):** fichas, cantos, espectrogramas y 19 fotos. Es un proyecto independiente del museo. Los cantos no declaran licencia de uso: **no los redistribuyas sin su permiso**.
 - **[iNaturalist](https://www.inaturalist.org/):** 4 fotos Creative Commons, con autor y licencia en cada ficha.
-- **Tipografías** Inter y Space Grotesk (OFL, en `app/assets/fonts/`) y [Trystero](https://github.com/dmotz/trystero) (MIT).
+- **Tipografías** Inter y Space Grotesk (OFL, en `app/assets/fonts/`) y [Trystero](https://github.com/dmotz/trystero) (MIT, en `app/vendor/`).
 
 ## ⚖️ Licencia
 

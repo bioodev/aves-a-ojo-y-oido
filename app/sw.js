@@ -2,17 +2,31 @@
  * Precachea la app completa (23 aves: fotos, audios, espectrogramas) para jugar sin conexión.
  * Sube VERSION al cambiar cualquier archivo del app para invalidar la caché.
  */
-const VERSION = 'aves-a-ojo-y-oido-v1.0.2';
+const VERSION = 'aves-a-ojo-y-oido-v1.0.3';
 const SCOPE = self.registration.scope;
 const INDEX = new URL('./index.html', SCOPE).href;
 
 const PRECACHE = [
   './',
   './index.html',
-  './style.css',
-  './fonts.css',
-  './app.js',
-  './trystero.bundle.js',
+  './css/fonts.css',
+  './css/base.css',
+  './css/inicio.css',
+  './css/juego.css',
+  './css/ficha-libreta.css',
+  './css/navegacion.css',
+  './css/fuentes-duelo.css',
+  './css/responsive.css',
+  './js/datos.js',
+  './js/utilidades.js',
+  './js/audio.js',
+  './js/ronda.js',
+  './js/rutas.js',
+  './js/vistas.js',
+  './js/render-eventos.js',
+  './js/duelo.js',
+  './js/arranque.js',
+  './vendor/trystero.bundle.js',
   './aves.json',
   './manifest.webmanifest',
   './favicon.svg',

@@ -1,0 +1,347 @@
+/* Aves: a ojo y oído · PWA local-first
+ * Tema derivado de museobioacustico.org (papel, mar profundo, verde, ocre, terracota).
+ * Tokens en :root. Ningún color suelto fuera de tokens.
+ */
+
+:root {
+  color-scheme: light;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --paper: oklch(99% 0.002 134.8);
+  --card: oklch(100% 0 89.9);
+  --ink: oklch(39.3% 0.064 200.6);
+  --ink-2: oklch(45% 0.06 200);
+  --ink-3: oklch(60% 0.045 197);
+  --muted: oklch(95.8% 0.007 174.4);
+  --line: oklch(91.6% 0.014 174.1);
+  --line-strong: oklch(84% 0.02 174);
+  --track: oklch(89% 0.015 174);
+
+  --green: oklch(68.3% 0.089 172.9);
+  --olive: oklch(70% 0.085 128.1);
+  --ocher: oklch(68.2% 0.138 87.4);
+  --rust: oklch(66.5% 0.15 45.3);
+
+  --green-ink: oklch(49% 0.085 172);
+  --ocher-ink: oklch(56% 0.125 82);
+  --rust-ink: oklch(52% 0.145 43);
+  --ok: var(--green-ink);
+  --bad: var(--rust-ink);
+  --focus: var(--ink);
+  --shadow: oklch(19.2% 0.024 199.8 / 0.08);
+
+  /* Colores constantes sobre fotografía o espectrograma */
+  --light: oklch(99% 0.002 134.8);
+  --light-soft: oklch(96% 0.005 134 / 0.86);
+  --deep: oklch(39.3% 0.064 200.6);
+  --deepest: oklch(19.2% 0.024 199.8);
+  --scrim-0: oklch(19.2% 0.024 199.8 / 0);
+  --scrim: oklch(19.2% 0.024 199.8 / 0.88);
+  --glass-fill: oklch(99% 0.002 134.8 / 0.14);
+  --glass-line: oklch(99% 0.002 134.8 / 0.34);
+
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --app-max: 460px;
+  --pad-x: 20px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: oklch(19.2% 0.024 199.8);
+  --card: oklch(24.6% 0.03 200);
+  --ink: oklch(96.6% 0.008 134.9);
+  --ink-2: oklch(79.7% 0.025 173.6);
+  --ink-3: oklch(64% 0.03 190);
+  --muted: oklch(29.1% 0.033 200);
+  --line: oklch(34% 0.04 200);
+  --line-strong: oklch(44% 0.045 200);
+  --track: oklch(33% 0.035 200);
+
+  --green: oklch(72% 0.09 172);
+  --olive: oklch(75% 0.09 128);
+  --ocher: oklch(76% 0.14 87);
+  --rust: oklch(72% 0.14 45);
+
+  --green-ink: oklch(80% 0.09 172);
+  --ocher-ink: oklch(82% 0.13 86);
+  --rust-ink: oklch(76% 0.13 48);
+  --ok: var(--green-ink);
+  --bad: var(--rust-ink);
+  --focus: var(--ink);
+  --shadow: oklch(5% 0 0 / 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ic {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex: none;
+}
+
+.app {
+  max-width: var(--app-max);
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0 max(var(--pad-x), env(safe-area-inset-right, 0px)) 32px max(var(--pad-x), env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+}
+
+.app.has-tabbar {
+  padding-bottom: 104px;
+}
+
+/* ---------- Barra superior ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 0 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  flex: none;
+}
+
+.mark i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--olive);
+  height: 8px;
+}
+
+.mark i:nth-child(2) {
+  height: 15px;
+}
+
+.mark i:nth-child(3) {
+  height: 11px;
+}
+
+.mark i:nth-child(4) {
+  height: 5px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.brand-kicker {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.1;
+}
+
+.topbar .spacer {
+  flex: 1;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: none;
+  transition: border-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.game-top {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-top-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.round-count {
+  flex: none;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: right;
+  letter-spacing: 0.02em;
+}
+
+.rail {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--track);
+  overflow: hidden;
+  margin: 4px 0 18px;
+}
+
+.rail i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--tint);
+  transition: width var(--dur-2) var(--ease);
+}
+
+/* ---------- Tipografía de sección ---------- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 10px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.section-note {
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.credit {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin: 8px 2px 0;
+}
+
