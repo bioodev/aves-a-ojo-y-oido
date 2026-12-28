@@ -43,7 +43,7 @@ const GAMES = {
 };
 
 const GAME_KEYS = ['ojo', 'oido', 'pistas'];
-const SW_VERSION = '1.0.1';
+const SW_VERSION = '1.0.2';
 const DUEL_Q = 5;
 const DUEL_MAX = 4;
 const DUEL_APP_ID = 'aves-a-ojo-y-oido.bioodev.work';
@@ -541,6 +541,7 @@ function viewInicio() {
     '<footer class="home-footer">' +
     '<p>Datos, audios y fotos del Museo Bioacústico. Cada foto lleva su licencia y crédito.</p>' +
     '<p class="footer-links"><a href="#/fuentes">Fuentes y créditos</a><a class="footer-donate" href="#/fuentes/donar">Apoyar al museo</a></p>' +
+    '<p>Hecho por <a href="https://github.com/bioodev" target="_blank" rel="noopener">Enrique Fernández Mora (@bioodev)</a> · <a href="https://github.com/bioodev/aves-a-ojo-y-oido" target="_blank" rel="noopener">Código en GitHub</a></p>' +
     '</footer>'
   );
 }
@@ -917,6 +918,9 @@ function viewFuentes(donar) {
     '</section>' +
     '<section class="sect"><h2 class="sect-title">Jugar sin conexión</h2>' +
     '<p class="prose">En Safari: Compartir → Agregar a pantalla de inicio. En Chrome: menú → Instalar app. Una vez abierta funciona sin internet; el duelo en línea sí necesita conexión.</p>' +
+    '</section>' +
+    '<section class="sect"><h2 class="sect-title">Acerca de</h2>' +
+    '<p class="prose">Hecho por <a href="https://github.com/bioodev" target="_blank" rel="noopener">Enrique Fernández Mora (@bioodev)</a> con agentes de IA, bajo su dirección. <a href="https://github.com/bioodev/aves-a-ojo-y-oido" target="_blank" rel="noopener">Código en GitHub</a>.</p>' +
     '</section>' +
     '<p class="credit">Versión ' + esc(meta.version || '') + ' · datos del ' + esc(snap) + '.</p>' +
     '</div>'

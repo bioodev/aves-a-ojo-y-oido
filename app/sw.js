@@ -2,7 +2,7 @@
  * Precachea la app completa (23 aves: fotos, audios, espectrogramas) para jugar sin conexión.
  * Sube VERSION al cambiar cualquier archivo del app para invalidar la caché.
  */
-const VERSION = 'aves-a-ojo-y-oido-v1.0.1';
+const VERSION = 'aves-a-ojo-y-oido-v1.0.2';
 const SCOPE = self.registration.scope;
 const INDEX = new URL('./index.html', SCOPE).href;
 
